@@ -5,8 +5,9 @@
 2. [Merhav-Kafri Theorem: Strict Exponential Bound on Second-Law Violations](#2-merhav-kafri-theorem-strict-exponential-bound-on-second-law-violations)
 3. [Dissipative Work Bound via Hoeffding's Lemma](#3-dissipative-work-bound-via-hoeffdings-lemma)
 4. [Trajectory Martingale Concentration via Azuma-Hoeffding](#4-trajectory-martingale-concentration-via-azuma-hoeffding)
-5. [Systemic Risk in Parallel Nano-Architectures via the Union Bound](#5-systemic-risk-in-parallel-nano-architectures-via-the-union-bound)
-6. [Comparative Summary of Non-Asymptotic Bounds](#6-comparative-summary-of-non-asymptotic-bounds)
+5. [Submodular Observables and Boucheron-Lugosi-Massart Self-Bounding Concentration](#5-submodular-observables-and-boucheron-lugosi-massart-self-bounding-concentration)
+6. [Systemic Risk in Parallel Nano-Architectures via the Union Bound](#6-systemic-risk-in-parallel-nano-architectures-via-the-union-bound)
+7. [Comparative Summary of Non-Asymptotic Bounds](#7-comparative-summary-of-non-asymptotic-bounds)
 
 ---
 
@@ -74,6 +75,8 @@ $$-\beta \Delta F + \beta \langle W \rangle \le \frac{\beta^2 (W_{\max} - W_{\mi
 Dividing by $\beta > 0$:
 $$\langle W \rangle - \Delta F \le \frac{\beta (W_{\max} - W_{\min})^2}{8} \tag{3.1}$$
 
+> **Zero-Calculus note**: Here $\beta \equiv -\ln q$ serves as the scale parameter for the moment generating function. In purely discrete terms, $\langle W_{\text{diss}} \rangle \le \frac{(-\ln q) (\Delta W)^2}{8}$ where $q \in (0,1)$ is the bath's formal state-count ratio indeterminate.
+
 ### 3.2 Physical Consequence
 The average irreversible dissipation $\langle W_{\text{diss}} \rangle$ is strictly bounded from above by the squared physical capacity of the driving apparatus, regardless of non-linearities, non-Gaussianities, or protocol velocity.
 
@@ -102,11 +105,42 @@ The total entropy production along a finite $M$-step trajectory concentrates aro
 
 ---
 
-## 5. Systemic Risk in Parallel Nano-Architectures via the Union Bound
+## 5. Submodular Observables and Boucheron-Lugosi-Massart Self-Bounding Concentration
+
+In physical systems with $N$ discrete components or jump channels, computing the exact variance $\sigma^2$ or bounding the difference increments $c_k$ in Azuma's inequality can be challenging.
+
+When the observable is a **submodular set function** (such as the dissipated work over independent environmental channels, or configurational entropy over subsystems), the **Boucheron-Lugosi-Massart (BLM) Self-Bounding Concentration Theorem** provides variance-free exponential bounds controlled directly by the expectation $\mathbb{E}[Z]$.
+
+### 5.1 Self-Bounding Functions on Discrete Product Spaces
+Let $X = (X_1, \dots, X_N)$ be independent discrete random variables representing microscopic jump events or subsystem states. A non-negative function $f: \mathcal{X}^N \to [0, \infty)$ is called **self-bounding** ([Boucheron, Lugosi, Massart 2000, 2009](https://projecteuclid.org/journals/annals-of-probability/volume-37/issue-5/On-concentration-of-self-bounding-functions/10.1214/08-AOP444.full)) if there exist coordinate-dropped functions $f_i(X^{(i)})$ such that for all $i \in \{1, \dots, N\}$:
+$$0 \le f(X) - f_i(X^{(i)}) \le 1$$
+and
+$$\sum_{i=1}^N [f(X) - f_i(X^{(i)})] \le f(X)$$
+
+**Theorem (Submodular Functions are Self-Bounding)**:
+If $f: 2^\Omega \to \mathbb{R}_+$ is a non-negative, integer-valued, 1-Lipschitz submodular set function ($f(S \cup \{e\}) - f(S) \in \{0, 1\}$), then $f$ is automatically $(1, 0)$-self-bounding under any product measure.
+
+### 5.2 The BLM Exponential Concentration Inequalities
+For any self-bounding physical observable $Z = f(X_1, \dots, X_N)$ with expectation $\mu = \mathbb{E}[Z]$:
+1. **Upper Tail (Poisson-Type Concentration)**:
+   $$P(Z - \mu \ge t) \le \exp\left( -\frac{t^2}{2\mu + 2t/3} \right) \quad (\forall t > 0) \tag{5.1}$$
+2. **Lower Tail (Gaussian-Type Concentration)**:
+   $$P(Z - \mu \le -t) \le \exp\left( -\frac{t^2}{2\mu} \right) \quad (\forall t > 0) \tag{5.2}$$
+
+### 5.3 Physical Consequence: Intrinsic Macro-Determinism
+This theorem yields a profound physical insight for Zero-Calculus:
+- **No Variance or Thermodynamic Limit Required**: The concentration of macroscopic submodular observables is guaranteed **directly by their mean** $\mu = \mathbb{E}[Z]$, without needing to compute second moments $\sigma^2$ or invoke the $N \to \infty$ thermodynamic limit.
+- **Relative Fluctuations Vanish**: As the system scales and $\mu$ grows, the relative fluctuation scale is:
+  $$\frac{|Z - \mu|}{\mu} \sim \mathcal{O}\left( \frac{1}{\sqrt{\mu}} \right)$$
+  which strictly concentrates around 1, proving macroscopic determinism from purely discrete submodular axioms.
+
+---
+
+## 6. Systemic Risk in Parallel Nano-Architectures via the Union Bound
 
 Consider a nanoscale system consisting of $M$ independent, parallel elements (such as parallel molecular motors, nanoscale heat engines, or memory registers in quantum processors).
 
-### 5.1 Formulation
+### 6.1 Formulation
 Let each component $m \in \{1, \dots, M\}$ generate entropy $\Delta s_m$. Suppose a thermal fault or functional malfunction occurs if component $m$ experiences a Second-Law violation of magnitude $\eta_m$:
 $$\mathcal{E}_m \equiv \{ \Delta s_m \le -\eta_m \}$$
 By the Merhav-Kafri Theorem (2.1), each component satisfies:
@@ -117,25 +151,26 @@ What is the probability that **at least one** component among the $M$ parallel u
 Applying **Boole's Inequality (the Union Bound)** on events:
 $$P\left( \bigcup_{m=1}^M \mathcal{E}_m \right) \le \sum_{m=1}^M P(\mathcal{E}_m)$$
 
-$$P\left( \exists m \in \{1, \dots, M\} : \Delta s_m \le -\eta_m \right) \le \sum_{m=1}^M e^{-\eta_m} \tag{5.1}$$
+$$P\left( \exists m \in \{1, \dots, M\} : \Delta s_m \le -\eta_m \right) \le \sum_{m=1}^M e^{-\eta_m} \tag{6.1}$$
 
 If all components share an identical threshold $\eta$:
 $$P(\text{Systemic Failure}) \le M e^{-\eta}$$
 
-### 5.2 Engineering Tolerance Design
+### 6.2 Engineering Tolerance Design
 To ensure that an entire architecture of $M = 10^6$ nanoscale memory units operates with a total thermal error probability of less than $\epsilon = 10^{-9}$:
 $$M e^{-\eta} \le 10^{-9} \implies 10^6 e^{-\eta} \le 10^{-9} \implies e^{-\eta} \le 10^{-15} \implies \eta \ge 15 \ln 10 \approx 34.5\,k_B$$
 Operating each cell with a dissipation buffer of at least $35\,k_B T \ln 2$ mathematically guarantees total systemic integrity across all million devices.
 
 ---
 
-## 6. Comparative Summary of Non-Asymptotic Bounds
+## 7. Comparative Summary of Non-Asymptotic Bounds
 
 | Bound Name | Probabilistic Tool | Physical Input Identity | Resulting Non-Asymptotic Bound | Physical Scope |
 | :--- | :--- | :--- | :--- | :--- |
 | **Merhav-Kafri Theorem** | Markov's Inequality | IFT: $\langle e^{-\Delta s_{\text{tot}}} \rangle = 1$ | $P(\Delta s_{\text{tot}} \le -\eta) \le e^{-\eta}$ | Universal upper bound on transient Second-Law violations |
 | **Dissipative Work Bound** | Hoeffding's Lemma | Jarzynski: $\langle e^{-\beta W} \rangle = e^{-\beta \Delta F}$ | $\langle W \rangle - \Delta F \le \frac{\beta (\Delta W)^2}{8}$ | Non-perturbative ceiling on dissipated work |
 | **Trajectory Concentration** | Azuma-Hoeffding Inequality | Martingale property of entropy deviations | $P(\|\Delta s - \langle \Delta s \rangle\| \ge t) \le 2 e^{-\frac{2t^2}{\sum c_k^2}}$ | Rigorous confidence intervals for single-molecule trajectories |
+| **Self-Bounding Concentration** | Boucheron-Lugosi-Massart | Submodular diminishing returns on $2^\Omega$ | $P(|Z - \mu| \ge t) \le e^{-\frac{t^2}{2\mu + 2t/3}}$ | Variance-free concentration for submodular observables |
 | **Systemic Risk Bound** | Boole's Union Bound | Merhav-Kafri Error Exponent | $P(\exists m : \Delta s_m \le -\eta_m) \le \sum e^{-\eta_m}$ | Multi-component reliability in quantum & nano architectures |
 
 ---

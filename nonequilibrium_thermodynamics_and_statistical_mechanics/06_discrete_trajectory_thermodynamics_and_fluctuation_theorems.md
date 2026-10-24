@@ -3,12 +3,15 @@
 ## Table of Contents
 1. [Discrete Trajectory Space & Skorokhod Decomposition](#1-discrete-trajectory-space--skorokhod-decomposition)
 2. [The Two-Step Protocol: Exact Algebraic Separation of Work and Heat](#2-the-two-step-protocol-exact-algebraic-separation-of-work-and-heat)
+   - 2.4 [Submodular Interpretation of Work and Heat](#24-submodular-interpretation-of-work-and-heat)
 3. [Trajectory Probability Measures & Time-Reversed Dynamics](#3-trajectory-probability-measures--time-reversed-dynamics)
 4. [Entropy Production as a Radon-Nikodym Derivative](#4-entropy-production-as-a-radon-nikodym-derivative)
 5. [Exact Algebraic Cancellation in the Integral Fluctuation Theorem (IFT)](#5-exact-algebraic-cancellation-in-the-integral-fluctuation-theorem-ift)
 6. [Connection to the Jarzynski Equality and Crooks Relation](#6-connection-to-the-jarzynski-equality-and-crooks-relation)
+   - 6.3 [Zero-Calculus Interpretation: Eliminating Continuous $\beta$](#63-zero-calculus-interpretation-eliminating-continuous-beta)
 7. [The Second Law as Relative Entropy $D_{\text{KL}}(P \parallel \tilde{P}) \ge 0$](#7-the-second-law-as-relative-entropy-d_textklp-parallel-tildep-ge-0)
 8. [Genesis of Markov Kernels from Partial Exchangeability (Diaconis-Freedman)](#8-genesis-of-markov-kernels-from-partial-exchangeability-diaconis-freedman)
+   - 8.2 [Connection to Submodular Clustering](#82-connection-to-submodular-clustering)
 
 ---
 
@@ -77,6 +80,14 @@ Summing across all $M$ steps:
 $$\Delta E_X = E_X(x_M, \lambda_M) - E_X(x_0, \lambda_0) = \sum_{k=1}^M W_k + \sum_{k=1}^M \Delta Q_k \equiv W[\Gamma] + Q[\Gamma]$$
 The First Law is an **exact algebraic telescoping identity** requiring no differentials.
 
+### 2.4 Submodular Interpretation of Work and Heat
+The Two-Step Protocol acquires a natural interpretation in terms of submodular set functions (Module 05, §2):
+- **Work $W_k$**: The protocol update $\lambda_{k-1} \to \lambda_k$ changes the energy function on the same state $x_{k-1}$. This is a deterministic revaluation of the set function, not a marginal gain from adding elements.
+- **Heat $\Delta Q_k$**: The thermal relaxation jump $x_{k-1} \to x_k$ at fixed $\lambda_k$ is the **marginal valuation** of the bath's submodular energy function. For a bath with submodular entropy $S_B: 2^\Omega \to \mathbb{R}$, the heat exchanged is the discrete marginal:
+  $$\Delta Q_k = E_B(\mathcal{C}_B \cup \{e_k\}) - E_B(\mathcal{C}_B)$$
+  where $\mathcal{C}_B$ is the current bath configuration and $e_k$ is the exchanged degree of freedom. By submodularity, this marginal gain exhibits **diminishing returns** as the bath absorbs more energy.
+- **First Law as telescoping on the Boolean lattice**: The exact algebraic identity $\Delta E_X = W[\Gamma] + Q[\Gamma]$ is a telescoping sum on the product lattice $\mathcal{X} \times \Lambda$, where each step moves along exactly one axis (state or protocol).
+
 ---
 
 ## 3. Trajectory Probability Measures & Time-Reversed Dynamics
@@ -88,7 +99,7 @@ The total measure of the trajectory space $\Omega_T$ is identically 1 by discret
 $$\sum_{\Gamma \in \Omega_T} P[\Gamma] = \sum_{x_0} p_0(x_0) \sum_{x_1} P(x_1 \mid x_0) \dots \sum_{x_M} P(x_M \mid x_{M-1}) = 1$$
 
 ### 3.2 Time-Reversed Protocol and Trajectory
-Let the time-reversed protocol be defined by $\tilde{\lambda}_k \equiv \lambda_{M-k}$. The reversed trajectory $\tilde{\Gamma}$ is:
+Let the time-reversed protocol be defined by $\tilde{\lambda}_k \equiv \lambda_{M-k+1}$. The reversed trajectory $\tilde{\Gamma}$ is:
 $$\tilde{\Gamma} \equiv ((x_M, t_0), (x_{M-1}, t_1), \dots, (x_0, t_M))$$
 The probability measure of $\tilde{\Gamma}$ under the backward protocol is:
 $$\tilde{P}[\tilde{\Gamma}] = p_T(x_M) \prod_{k=1}^M P_{\Delta t_k}(x_{k-1} \mid x_k; \tilde{\lambda}_{M-k+1}) \tag{3.2}$$
@@ -148,6 +159,12 @@ The Jarzynski equality is an algebraic consequence of the Radon-Nikodym derivati
 Let $P_F(W)$ be the work distribution under the forward protocol and $P_R(-W)$ be the distribution under the reversed protocol. From the definition of the Radon-Nikodym derivative:
 $$\frac{P_F(W)}{P_R(-W)} = e^{\beta (W - \Delta F)} \tag{6.2}$$
 
+### 6.3 Zero-Calculus Interpretation: Eliminating Continuous $\beta$
+In the expressions above, $\beta$ enters as the inverse temperature parameter of the initial canonical distribution. In the Zero-Calculus framework (Module 05, §2.4), we interpret:
+- The Boltzmann factor $e^{-\beta E}$ as evaluation of the partition polynomial at $q = e^{-\beta}$: the formal indeterminate $q$ is the primary object, with $\beta \equiv -\ln q$ as derived shorthand.
+- The free energy difference $\Delta F$ as the difference of logarithms of partition polynomials: $\Delta F = -\frac{1}{\beta}[\ln Z(q, \lambda_M) - \ln Z(q, \lambda_0)]$.
+- The Jarzynski equality $\langle e^{-\beta W} \rangle = e^{-\beta \Delta F}$ remains algebraically exact — it is a statement about the convolution exponential $\exp_\star$ in the Connes-Kreimer Hopf algebra, valid for any formal indeterminate $q$ without requiring $\beta \in \mathbb{R}$.
+
 ---
 
 ## 7. The Second Law as Relative Entropy $D_{\text{KL}}(P \parallel \tilde{P}) \ge 0$
@@ -181,6 +198,12 @@ $$P[\Gamma] = \int_{\mathcal{M}} \left( p_0(x_0) \prod_{i,j} P_{ij}^{N_{ij}} \ri
 where $\mathcal{M}$ is the compact manifold of stochastic matrices and $\mu$ is a unique mixing measure.
 
 **Physical Conclusion**: Assuming a system is Markovian is mathematically equivalent to asserting that the physical law depends only on the net transition counts $N_{ij}$ between states, rather than on their microscopic order of occurrence.
+
+### 8.2 Connection to Submodular Clustering
+The Diaconis-Freedman representation connects to the submodular framework of Module 05:
+- The transition count matrix $N_{ij}$ is a **sufficient statistic** — a linear functional on the trajectory space that captures all thermodynamically relevant information.
+- The mixing measure $\mu(\mathbf{P})$ over Markov kernels defines a **hierarchy of independent subsystems** (ergodic components), each with its own submodular energy function. This decomposition is the probabilistic analog of the disjoint union structure in the Connes-Kreimer Hopf algebra (Module 05, §7).
+- The exchangeability condition ("the law depends only on $N_{ij}$") is the discrete, finite-$N$ mechanism that replaces the thermodynamic limit $N \to \infty$ in justifying why macroscopic observables are deterministic.
 
 ---
 *Previous Module*: [`05_zero_calculus_roadmap_and_foundations.md`](file:///Users/naoaki/Work/math_phys_01/05_zero_calculus_roadmap_and_foundations.md)  

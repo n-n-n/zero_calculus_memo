@@ -11,7 +11,8 @@
    - 6.2 [Second-Order (Skewness) Solution](#62-second-order-skewness-solution)
    - 6.3 [Shift by Microscopic Heat $\Delta Q$](#63-shift-by-microscopic-heat-delta-q)
    - 6.4 [The Final Modified LDB Condition](#64-the-final-modified-ldb-condition)
-   - 6.5 [Connes-Kreimer Hopf Algebra Interpretation of Cumulant Corrections](#65-connes-kreimer-hopf-algebra-interpretation-of-cumulant-corrections)
+   - 6.5 [The $1/N$ Backaction as Discrete Curvature of the Submodular Base Polyhedron](#65-the-1n-backaction-as-discrete-curvature-of-the-submodular-base-polyhedron)
+   - 6.6 [Connes-Kreimer Hopf Algebra Interpretation of Cumulant Corrections](#66-connes-kreimer-hopf-algebra-interpretation-of-cumulant-corrections)
 7. [Extreme Behavior in Negative Temperature Regimes ($u \to E_{\max}$)](#7-extreme-behavior-in-negative-temperature-regimes-u-to-e_max)
 8. [Isomorphism with Polyanskiy-Poor-Verdú (PPV) Information Theory](#8-isomorphism-with-polyanskiy-poor-verdú-ppv-information-theory)
 
@@ -39,6 +40,8 @@ To ensure mathematical precision across different scales, the symbols for energy
 
 Let $\epsilon$ be a discrete random variable taking values in $\mathcal{X} = \{x_0, x_1, \dots, x_M\}$ with canonical tilted distribution $p_i = P(\epsilon = x_i) = \frac{g_i e^{-\beta x_i}}{G(e^{-\beta})}$. 
 Let the mean be $u \equiv \mathbb{E}[\epsilon] = \sum_{i=0}^M x_i p_i$.
+
+> **Zero-Calculus note**: Here $\beta$ serves as shorthand for $-\ln q$, where $q \in (0,1)$ is the formal indeterminate of the partition polynomial $G(q) = \sum g_i q^{x_i}$. The tilted distribution is $p_i = g_i q^{x_i} / G(q)$. No continuous temperature field is assumed.
 
 For any test function $g: \mathcal{X} \to \mathbb{R}$, since $\sum_{i=0}^M (x_i - u) p_i = 0$, we have:
 $$\mathbb{E}[(\epsilon - u) g(\epsilon)] = \sum_{i=0}^M (x_i - u) p_i g(x_i) = \sum_{i=1}^M (x_i - u) p_i [g(x_i) - g(x_0)]$$
@@ -156,7 +159,22 @@ $$\ln \left[ \frac{P(x' \mid x)}{P(x \mid x')} \right] = -\beta \Delta Q - \frac
 In terms of the reservoir's total heat capacity $C_{\text{bath}} = \frac{N \sigma^2}{k_B T^2}$:
 $$\ln \left[ \frac{P(x' \mid x)}{P(x \mid x')} \right] = -\beta \Delta Q - \frac{(\Delta Q)^2}{2 k_B T^2 C_{\text{bath}}} - \frac{\kappa_3 (\Delta Q)^3}{6 N^2 \sigma^6} + \mathcal{O}\left( \frac{1}{N^3} \right) \tag{6.4}$$
 
-### 6.5 Connes-Kreimer Hopf Algebra Interpretation of Cumulant Corrections
+> **Zero-Calculus interpretation**: The leading term $-\beta \Delta Q$ is the discrete state-count ratio $\ln \mathcal{R}_B(E_B, \Delta Q) = \ln[\Omega_B(E_B - \Delta Q)/\Omega_B(E_B)]$ evaluated at the thermodynamic limit. The $1/N$ correction captures the finite-size deviation of $\ln \mathcal{R}_B$ from the linear chord slope $\beta_\Delta \equiv -\frac{1}{\Delta Q} \ln \mathcal{R}_B$. Together, they express the exact discrete identity without invoking a continuous derivative $\partial S/\partial E$.
+
+### 6.5 The $1/N$ Backaction as Discrete Curvature of the Submodular Base Polyhedron
+The leading finite-size correction $-\frac{(\Delta Q)^2}{2N\sigma^2}$ in equation (6.3) has a precise geometric interpretation in terms of discrete convex analysis (Module 05, §2):
+
+1. **The bath entropy $S_B(E_B) = \ln \Omega_B(E_B)$ is a submodular (concave) function** on the energy lattice. In the Zero-Calculus framework, this concavity is not assumed via a continuous second derivative $\partial^2 S/\partial E^2 < 0$, but is a structural property of the polymatroid base polyhedron $B(S_B)$.
+
+2. **The variance $\sigma^2$ measures the "width" of $B(S_B)$**: the base polyhedron of a submodular function has diameter proportional to the variance of the associated distribution. A large $\sigma^2$ means the polyhedron is wide (the bath can absorb energy flexibly); a small $\sigma^2$ means it is narrow (the bath is nearly rigid).
+
+3. **The $1/N$ penalty is the discrete curvature**: In continuous convex analysis, the Hessian $\partial^2 S/\partial E^2 = -1/(N\sigma^2)$ measures curvature. In discrete convex analysis, this role is played by the **steepest descent curvature of the Lovász extension** $\hat{S}_B$ at the operating point $E_B$:
+   $$-\frac{(\Delta Q)^2}{2N\sigma^2} = -\frac{1}{2} \cdot \frac{(\Delta Q)^2}{V_N} = \text{(Lovász extension curvature penalty)}$$
+   This is a second-order term in the Lovász extension's piecewise-linear approximation, arising because the bath's submodular marginal returns diminish as it absorbs energy away from its modal configuration.
+
+4. **Stein's identity as an adjoint operator on the polymatroid**: The generalized Stein identity (2.1) can be viewed as the adjoint of the divided difference operator acting on the facets of $B(S_B)$. The Stein weights $w_{\mathcal{X}}(x_j)$ are the facet widths of the base polyhedron, and their sum equaling $\sigma^2$ (Theorem 3.1) is equivalent to the statement that the total facet measure equals the polymatroid rank.
+
+### 6.6 Connes-Kreimer Hopf Algebra Interpretation of Cumulant Corrections
 From the perspective of the Connes-Kreimer Hopf algebra $\mathcal{H}_{\text{CK}}$ developed in Module 05:
 1. **Cumulants as Infinitesimal Characters**:
    The parameters $\sigma^2$ and $\kappa_3$ that appear in the Stein difference equation (5.2) are the values of the **infinitesimal character $\alpha \equiv \ln_\star(\phi) \in \mathfrak{g}$** evaluated on connected 1PI cluster graphs:

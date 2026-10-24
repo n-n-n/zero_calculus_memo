@@ -6,6 +6,9 @@
 3. [Second-Order (Continuous) Phase Transitions: Definitions and Structure](#3-second-order-continuous-phase-transitions-definitions-and-structure)
 4. [Regime II: Critical Bath ($T = T_c$) and the Breakdown of Gaussian Scaling](#4-regime-ii-critical-bath-t--t_c-and-the-breakdown-of-gaussian-scaling)
 5. [Regime III: First-Order Phase Transitions, Mixture Measures, and Convex Hulls](#5-regime-iii-first-order-phase-transitions-mixture-measures-and-convex-hulls)
+   - 5.1 [Representation as a Bimodal Mixture Measure](#51-representation-as-a-bimodal-mixture-measure)
+   - 5.2 [Maxwell-Like Flat Backaction Plateaus](#52-maxwell-like-flat-backaction-plateaus)
+   - 5.3 [Submodular Origin of Maxwell Plateaus: The Lovász Extension and Principal Partition](#53-submodular-origin-of-maxwell-plateaus-the-lovász-extension-and-principal-partition)
 6. [Summary Matrix: LDB Scaling Behavior Across Regimes](#6-summary-matrix-ldb-scaling-behavior-across-regimes)
 7. [Physical Interpretation & Experimental Implications](#7-physical-interpretation--experimental-implications)
 
@@ -57,6 +60,7 @@ A **second-order phase transition** (also called a **continuous phase transition
 
 Let $F(\beta, N)$ denote the discrete free energy functional of the system at inverse temperature $\beta$ and system size $N$:
 $$F(\beta, N) = -\frac{1}{\beta} \ln Z(\beta, N), \qquad Z(\beta, N) = \sum_{i} g_i \, e^{-\beta x_i}$$
+> **Zero-Calculus note**: In purely discrete notation (Module 05, §2.4), $Z(q, N) = \sum_i g_i q^{x_i} \in \mathbb{Z}[q]$ is the partition polynomial in indeterminate $q = e^{-\beta}$. The parameter $\beta \equiv -\ln q$ serves as convenient notation for the logarithmic scale, avoiding continuous temperature fields.
 
 The Ehrenfest hierarchy of transitions is defined by the lowest-order derivative of $F$ that is **discontinuous** at the transition point $\beta_c = 1/(k_B T_c)$:
 
@@ -192,6 +196,19 @@ If the microscopic heat exchange $\Delta Q$ falls within the latent heat capacit
    $$\ln \left[ \frac{P(x' \mid x)}{P(x \mid x')} \right] = -\beta_m \Delta Q + 0 \quad (\text{no quadratic } (\Delta Q)^2 \text{ penalty})$$
 
 In the language of Zero-Calculus convex geometry, this flat response corresponds to the **Convex Hull** formed by Legendre-Fenchel duality under Max-Plus algebra, reproducing the Maxwell equal-area construction without continuous integration.
+
+### 5.3 Submodular Origin of Maxwell Plateaus: The Lovász Extension and Principal Partition
+In conventional thermodynamics, the horizontal coexistence plateau is patched into non-monotonic $P-V$ isotherms via Maxwell's *ad-hoc* "equal-area construction" ($\int P dV$), an artificial continuum repair of a failed mean-field equation.
+
+In the Zero-Calculus framework, this coexistence plateau is an **exact theorem of Discrete Convex Analysis**:
+1. **The Lovász Extension of Non-Strictly Submodular Functions**:
+   Let the microstate energy be a submodular function $f: 2^\Omega \to \mathbb{R}$. The Lovász extension $\hat{f}: [0, 1]^\Omega \to \mathbb{R}$ is the canonical convex continuation of $f$. When a system undergoes phase separation into two macroscopic phases $A$ and $B$, the set function satisfies modularity along the coexistence chain:
+   $$f(A \cup B) + f(A \cap B) = f(A) + f(B)$$
+   Consequently, the Lovász extension is strictly **affine (flat, zero curvature)** along the line segment connecting the indicator vectors $\mathbf{1}_A$ and $\mathbf{1}_B$. This flat segment is the Maxwell coexistence plateau.
+2. **The Fujishige Principal Partition**:
+   In combinatorial optimization ([Fujishige 1980](https://www.sciencedirect.org/science/article/pii/0095895680900450)), every submodular system possesses a canonical structural decomposition known as the **Principal Partition**. As the chemical potential (or inverse temperature) parameter sweeps through critical thresholds, the ground state set jumps between nested minimizers. The flat coexistence region corresponds to the critical threshold where the minimizer set is non-unique, forming a lattice of equivalent minimizers.
+3. **No Continuous Integration Required**:
+   The Maxwell equal-area rule is thus rederived without evaluating any continuous integrals $\oint P dV$: it is simply the **base polyhedron face structure** $B(f)$ of the submodular energy function exhibiting a flat facet of dimension $> 0$.
 
 ---
 

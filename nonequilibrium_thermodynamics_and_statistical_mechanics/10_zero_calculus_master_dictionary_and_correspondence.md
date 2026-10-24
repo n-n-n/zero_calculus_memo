@@ -3,12 +3,16 @@
 ## Table of Contents
 1. [Overview & Conceptual Architecture](#1-overview--conceptual-architecture)
 2. [Comprehensive 1-to-1 Correspondence Dictionary](#2-comprehensive-1-to-1-correspondence-dictionary)
-3. [Deep Mathematical & Information-Theoretic Insights](#3-deep-mathematical--information-theoretic-insights)
-   - 3.1 [Information Theory & PPV Channel Dispersion Isomorphism](#31-information-theory--ppv-channel-dispersion-isomorphism)
-   - 3.2 [Combinatorics vs. Smooth Manifolds: Laws as Symmetries on Graphs](#32-combinatorics-vs-smooth-manifolds-laws-as-symmetries-on-graphs)
-   - 3.3 [The Epistemological Nature of Temperature and Entropy](#33-the-epistemological-nature-of-temperature-and-entropy)
-   - 3.4 [Algebraic Renormalization: Connes-Kreimer Hopf Algebra and Nilpotent Cumulant Termination](#34-algebraic-renormalization-connes-kreimer-hopf-algebra-and-nilpotent-cumulant-termination)
-4. [Concluding Synthesis of the Series](#4-concluding-synthesis-of-the-series)
+3. [Submodular & Discrete Convex Correspondence Map](#3-submodular--discrete-convex-correspondence-map)
+4. [Deep Mathematical & Information-Theoretic Insights](#4-deep-mathematical--information-theoretic-insights)
+   - 4.1 [Information Theory & PPV Channel Dispersion Isomorphism](#41-information-theory--ppv-channel-dispersion-isomorphism)
+   - 4.2 [Combinatorics vs. Smooth Manifolds: Laws as Symmetries on Graphs](#42-combinatorics-vs-smooth-manifolds-laws-as-symmetries-on-graphs)
+   - 4.3 [The Epistemological Nature of Temperature and Entropy](#43-the-epistemological-nature-of-temperature-and-entropy)
+   - 4.4 [Algebraic Renormalization: Connes-Kreimer Hopf Algebra and Nilpotent Cumulant Termination](#44-algebraic-renormalization-connes-kreimer-hopf-algebra-and-nilpotent-cumulant-termination)
+   - 4.5 [Discrete Temperature: State-Count Ratio and Indeterminate $q$](#45-discrete-temperature-state-count-ratio-and-indeterminate-q)
+   - 4.6 [Extended Combinatorial Taxonomy: DS Landscapes, Bisubmodularity, and Poset Constraints](#46-extended-combinatorial-taxonomy-ds-landscapes-bisubmodularity-and-poset-constraints)
+   - 4.7 [Thermodynamic Potential Transforms via Variational Infimum ($U \to F, H, G, \Phi$)](#47-thermodynamic-potential-transforms-via-variational-infimum-u-to-f-h-g-phi)
+5. [Concluding Synthesis of the Series](#5-concluding-synthesis-of-the-series)
 
 ---
 
@@ -48,9 +52,32 @@ The **Zero-Calculus Framework** proves that real-variable calculus is an effecti
 
 ---
 
-## 3. Deep Mathematical & Information-Theoretic Insights
+## 3. Submodular & Discrete Convex Correspondence Map
 
-### 3.1 Information Theory & PPV Channel Dispersion Isomorphism
+A core achievement of the brushed-up Zero-Calculus framework is establishing **Submodular Analysis & Discrete Convex Analysis** ([Murota 2003](https://epubs.siam.org/doi/book/10.1137/1.9780898718508), [Lovász 1983](https://link.springer.com/chapter/10.1007/978-3-642-68874-4_15), [Fujishige 2005](https://link.springer.com/book/10.1007/b138883)) as the exact discrete counterpart to continuous thermodynamics and Legendre transforms:
+
+| Continuum / Calculus Concept | Discrete Submodular / Convex Concept | Zero-Calculus Physical Role | Exact Mathematical Formulation |
+| :--- | :--- | :--- | :--- |
+| **Linear Extensivity** ($E = N\epsilon$) | **Submodular Set Function** | Energy / entropy with boundary & finite-size penalties | $f(A \cup B) + f(A \cap B) \le f(A) + f(B)$ (diminishing returns) |
+| **Cooperativity / Aggregation** | **Supermodular Set Function** | Allostery, nucleation, ferromagnetism, negative heat capacity | $g(A \cup B) + g(A \cap B) \ge g(A) + g(B)$ (increasing returns) |
+| **Continuous Convexity / Hessian** ($\nabla^2 f \succeq 0$) | **Discrete Convexity (L-/M-convexity)** | Thermodynamic stability and equilibrium uniqueness on discrete grids | Directional discrete Hessian; exchange properties |
+| **Free Energy Balance** ($F = E - TS$) | **Difference-of-Submodular (DS) Function** | Competition between entropy ($f_1$) and cooperative energy ($f_2$) | $F(S) = f_1(S) - f_2(S)$; SSP / Majorization-Minimization relaxation |
+| **Legendre-Fenchel Transform / Convex Hull** | **Lovász Extension $\hat{f}$** | Continuous piecewise-linear thermodynamic potentials | $\hat{f}(x) = \sum_{i=1}^n (x_{\pi(i)} - x_{\pi(i+1)}) f(\{e_{\pi(1)}, \dots, e_{\pi(i)}\})$ |
+| **Potential Transform $U \to F$** | **Infimum Legendre-Fenchel Dual** | Helmholtz potential without derivatives | $F(T, V, N) = \inf_{S} [U(S, V, N) - TS]$ |
+| **Potential Transforms $U \to H, G, \Phi$** | **Multi-Variable Infimum Duals** | Enthalpy, Gibbs, and Grand potentials | $H = \inf_V [U + PV]$, $G = \inf_{S,V} [U - TS + PV]$, $\Phi = \inf_{S,N} [U - TS - \mu N]$ |
+| **Chemical Potential / Force** ($\mu = \frac{\partial E}{\partial N}$) | **Polymatroid Base Polyhedron $B(f)$** | Microscopic exchangeable forces / marginal valuations | $B(f) = \{x \in \mathbb{R}^\Omega \mid x(\Omega) = f(\Omega), x(S) \le f(S) \, \forall S\}$ |
+| **Maxwell Equal-Area Construction** | **Fujishige Principal Partition & Flat Facets** | Coexistence plateaus without continuous $\oint P dV$ | Modularity $f(A \cup B) + f(A \cap B) = f(A) + f(B)$ implies flat face of $B(f)$ |
+| **Signed Spin Systems** ($\sigma_i \in \{\pm 1\}$) | **Bisubmodular Function on $3^\Omega$** | Antiferromagnets, spin glasses, and particle-hole symmetry | $f(A^+, A^-)$ on disjoint pairs; signed Lovász extension on $[-1, 1]^N$ |
+| **Kinetically Constrained Dynamics** | **Poset / Lattice Submodular Function** | Jamming, glass transitions, and steric hindrance | Submodularity on distributive lattice of order ideals $\mathcal{J}(\mathcal{P})$ |
+| **Inverse Temperature** ($\beta = \frac{\partial S}{\partial E}$) | **Discrete State-Count Ratio $\mathcal{R}_B$ & Chord Slope $\beta_\Delta$** | Jump asymmetry without continuous derivatives | $\mathcal{R}_B(E_B, \Delta Q) \equiv \frac{\Omega_B(E_B - \Delta Q)}{\Omega_B(E_B)}$, $\beta_\Delta \equiv -\frac{1}{\Delta Q} \ln \mathcal{R}_B$ |
+| **Partition Function** ($Z(\beta) = \sum e^{-\beta E}$) | **Partition Polynomial $Z(q) \in \mathbb{Z}[q]$** | Purely algebraic counting generating function | $Z(q) = \sum_{x} g(x) q^x$, with indeterminate $q = e^{-\beta}$ |
+| **Thermodynamic Limit** ($N \to \infty$) | **BLM Self-Bounding Concentration** | Intrinsic macroscopic determinism for finite $N$ | $P(|Z - \mu| \ge t) \le e^{-\frac{t^2}{2\mu + 2t/3}}$, variance-free |
+
+---
+
+## 4. Deep Mathematical & Information-Theoretic Insights
+
+### 4.1 Information Theory & PPV Channel Dispersion Isomorphism
 A central discovery of this synthesis is the structural isomorphism between mesoscopic stochastic thermodynamics and finite-blocklength information theory ([Polyanskiy, Poor, Verdú 2010](https://ieeexplore.ieee.org/document/5452208)):
 
 $$\begin{aligned}
@@ -64,7 +91,7 @@ $$\begin{aligned}
 
 Thermodynamic backaction and channel dispersion are manifestations of the same mathematical theorem: **the Edgeworth asymptotic expansion of discrete product measures**.
 
-### 3.2 Combinatorics vs. Smooth Manifolds: Laws as Symmetries on Graphs
+### 4.2 Combinatorics vs. Smooth Manifolds: Laws as Symmetries on Graphs
 In traditional mechanics, symmetries are continuous Lie group transformations on smooth manifolds (Noether's theorem). In the Zero-Calculus framework:
 - Energy conservation is an **algebraic telescoping sum cancellation**.
 - Equal a priori probability is **doubly stochastic measure preservation**.
@@ -73,14 +100,14 @@ In traditional mechanics, symmetries are continuous Lie group transformations on
 
 Physical conservation laws do not depend on the differential smoothness of spacetime; they are combinatorial invariants of finite bipartite graphs.
 
-### 3.3 The Epistemological Nature of Temperature and Entropy
+### 4.3 The Epistemological Nature of Temperature and Entropy
 In continuous thermodynamics, temperature $T = (\partial S / \partial E)^{-1}$ is often treated as an intrinsic primitive field. 
 In the Zero-Calculus framework:
 - Temperature is not a mechanical property, but an **Esscher tilting parameter** $a = e^{-\beta}$ that deforms the counting measure of microstates to select a desired average energy density.
 - Entropy is not a mysterious physical fluid, but the **generating function of connected component clusters** $C(x) = \ln G(x)$, isomorphic to the logarithm of the combinatorial volume of typical sets.
 - Irreversibility is the **statistical distinguishability** ($D_{\text{KL}}$) between forward and reversed discrete event sequences.
 
-### 3.4 Algebraic Renormalization: Connes-Kreimer Hopf Algebra and Nilpotent Cumulant Termination
+### 4.4 Algebraic Renormalization: Connes-Kreimer Hopf Algebra and Nilpotent Cumulant Termination
 The Connes-Kreimer Hopf algebra $\mathcal{H}_{\text{CK}}$ of rooted graphs provides the ultimate algebraic rigorous framework for non-equilibrium statistical mechanics:
 1. **Characters $\phi \in G = \text{Hom}_{\text{Alg}}(\mathcal{H}, \mathbb{C})$**:
    Represent the partition function $Z$ and raw moments $\mu_k$. Being multiplicative on disjoint unions ($\phi(\Gamma_1 \Gamma_2) = \phi(\Gamma_1)\phi(\Gamma_2)$), characters capture the full statistical ensemble of disconnected microstates.
@@ -91,9 +118,40 @@ The Connes-Kreimer Hopf algebra $\mathcal{H}_{\text{CK}}$ of rooted graphs provi
    $$\alpha = \ln_\star(\phi) = \sum_{k=1}^\infty \frac{(-1)^{k-1}}{k} (\phi - \epsilon)^{\star k}$$
    Because $\mathcal{H}_{\text{CK}}$ is graded and connected, the augmentation ideal $\text{Ker}(\epsilon)$ is locally nilpotent. On any finite reservoir of size $N$, $(\phi - \epsilon)^{\star (N+1)} = 0$ vanishes identically. The cumulant series is an **exact terminating polynomial** with zero convergence radius limitations.
 
+### 4.5 Discrete Temperature: State-Count Ratio and Indeterminate $q$
+In conventional thermodynamics, the symbol $\beta = 1/(k_B T)$ is treated as an independent real parameter. In Zero-Calculus:
+1. **The Primary Physical Observable is $\mathcal{R}_B$**:
+   For any reservoir state $(E_B)$ and heat exchange $\Delta Q$, the exact transition ratio is the rational microstate degeneracy ratio:
+   $$\mathcal{R}_B(E_B, \Delta Q) \equiv \frac{\Omega_B(E_B - \Delta Q)}{\Omega_B(E_B)} \in \mathbb{Q}$$
+2. **Elimination of $\beta \in \mathbb{R}$ via Formal Polynomials**:
+   The partition function is not an analytic function of a continuous real variable, but a **formal partition polynomial** in the indeterminate $q$:
+   $$Z(q) = \sum_{x} g(x) q^x \in \mathbb{Z}[q]$$
+   The traditional inverse temperature $\beta$ is merely a logarithmic scaling shorthand $\beta \equiv -\ln q$ or the discrete chord slope $\beta_\Delta \equiv -\frac{1}{\Delta Q} \ln \mathcal{R}_B$. All thermodynamic identities (Jarzynski, Crooks, IFT) hold as formal algebraic identities over $\mathbb{Z}[q]$ without requiring $\beta$ as an extrinsic continuum variable.
+
+### 4.6 Extended Combinatorial Taxonomy: DS Landscapes, Bisubmodularity, and Poset Constraints
+Beyond standard submodularity, the broader hierarchy of combinatorial set functions establishes a complete classification of thermodynamic phenomena without smooth manifolds:
+1. **Supermodular Synergies**:
+   Increasing marginal returns capture collective phenomena: allosteric transitions, droplet nucleation, ferromagnetic alignment, and astrophysical negative heat capacity. The Lovász extension of a supermodular function is concave.
+2. **Difference-of-Submodular (DS) Free Energy**:
+   The Helmholtz balance $F = E - TS = \text{Super} - \text{Sub} = f_1 - f_2$ proves that thermal relaxation is discrete Majorization-Minimization. High-$T$ environments smooth the landscape into polynomial submodular optimization; low-$T$ environments expose multi-modal supermodular traps (glasses, metastable states).
+3. **Bisubmodular Signed States**:
+   Functions on $3^\Omega$ naturally represent spins ($\sigma_i \in \{\pm 1, 0\}$), frustrated antiferromagnets, and particle-hole symmetry via signed Lovász extensions on $[-1, 1]^N$.
+4. **Poset Constraints and Confluence**:
+   Kinetically constrained models (KCM), jamming, and steric exclusion are defined on distributive lattices $\mathcal{J}(\mathcal{P})$, guaranteeing that relaxation cascades possess local Church-Rosser confluence without differential equations.
+
+### 4.7 Thermodynamic Potential Transforms via Variational Infimum ($U \to F, H, G, \Phi$)
+Conventional thermodynamics constructs Legendre transforms using continuous differential forms:
+$$T = \frac{\partial U}{\partial S}, \quad P = -\frac{\partial U}{\partial V}, \quad \mu = \frac{\partial U}{\partial N}$$
+In Zero-Calculus, differentiability is never assumed. The entire thermodynamic potential family is derived through **variational infimum / Legendre-Fenchel transformations** on discrete state lattices:
+- **Helmholtz Free Energy**: $F(T, V, N) = \inf_{S} [U(S, V, N) - TS]$
+- **Enthalpy**: $H(S, P, N) = \inf_{V} [U(S, V, N) + PV]$
+- **Gibbs Free Energy**: $G(T, P, N) = \inf_{S, V} [U(S, V, N) - TS + PV]$
+- **Grand Potential**: $\Phi(T, V, \mu) = \inf_{S, N} [U(S, V, N) - TS - \mu N]$
+- **Exact Convex Inversion**: By the Fenchel-Moreau theorem, $U(S, V, N) = \sup_{T > 0} [F(T, V, N) + TS]$, which holds unconditionally on discrete spectra and naturally generates flat coexistence plateaus (Maxwell hulls) without area integrals.
+
 ---
 
-## 4. Concluding Synthesis of the Series
+## 5. Concluding Synthesis of the Series
 
 Across Modules 01 through 10, the foundation of statistical mechanics has been systematically revisited:
 
