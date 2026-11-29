@@ -1,5 +1,5 @@
 name = "zero_calculus"
-defaultTargets = ["MarkovPowerIteration", "SpectralAndBalance"]
+defaultTargets = ["MarkovPowerIteration", "SpectralAndBalance", "Submodularity", "KLDivergence"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -16,3 +16,9 @@ name = "MarkovPowerIteration"
 
 [[lean_lib]]
 name = "SpectralAndBalance"
+
+[[lean_lib]]
+name = "Submodularity"
+
+[[lean_lib]]
+name = "KLDivergence"
